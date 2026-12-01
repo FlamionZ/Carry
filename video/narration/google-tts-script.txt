@@ -1,0 +1,37 @@
+The meeting point moved to the north gate. The campus group chat is stuck loading.
+
+<long pause>
+
+Carry brings back FidoNet's store-and-forward idea, by hand. All three copies of the app are cached. Each browser is now offline.
+
+<long pause>
+
+Alex creates a private community. Sam scans an invitation and returns a join request. The review screen shows a fingerprint. The approval wraps the community key for Sam's device. Chris joins through the same flow.
+
+<long pause>
+
+Alex writes a change. Carry signs and encrypts it, then displays the packet as QR frames. Sam scans until the message can be verified and opened.
+
+<long pause>
+
+Sam adds a signed relay entry and carries the same encrypted packet to Chris. Chris sees the exact change on a third device.
+
+<long pause>
+
+Chris taps Acknowledge. The confirmation is signed, encrypted, and carried back by QR. Sam scans it for the return trip.
+
+<long pause>
+
+Alex's copy still says Shown. Sam relays Chris's reply. Alex scans it, and the original message changes to Acknowledged.
+
+<long pause>
+
+The Ledger shows who carried the message out and who carried the acknowledgement back. It records one member acknowledging this change.
+
+<long pause>
+
+A Kiro spec defined how scanned packets should be checked. A property test found an encoding that produced the wrong error. We kept that case as a regression test. The Kiro save hook runs it with the frozen packet examples.
+
+<long pause>
+
+Carry the update. Bring back the acknowledgement.

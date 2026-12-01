@@ -6,6 +6,14 @@ CARRY is a tool for offline community coordination. When mobile data and Wi-Fi a
 
 Live: **https://carry-beu.pages.dev**. The specification lives in [`docs/`](docs/).
 
+## Demo video
+
+[![Preview of CARRY receiving a signed acknowledgement over QR while offline](docs/submission/demo/carry-demo-preview.gif)](docs/submission/demo/carry-kiroween-demo-google-tts.mp4)
+
+In 2:19, a campus meeting-point change travels from Alex to Chris through Sam. Chris's signed acknowledgement comes back the same way and appears in Alex's Ledger. The demo uses three offline browser profiles and a virtual camera.
+
+[Watch full demo (MP4)](docs/submission/demo/carry-kiroween-demo-google-tts.mp4) · [English subtitles (SRT)](docs/submission/demo/carry-kiroween-demo-google-tts.en.srt)
+
 ## Kiroween 2026: Resurrection
 
 CARRY is entered in the **Resurrection** category. In the 1980s, FidoNet and UUCP moved mail between computers that were not online all the time: each machine stored messages and passed them on to the next one at night. People also carried data by hand on disks, which was called sneakernet. CARRY brings that store-and-forward idea back for phones. Packets travel hand to hand as QR frames, with modern encryption, signatures, and no server.

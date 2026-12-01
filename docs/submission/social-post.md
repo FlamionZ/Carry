@@ -1,20 +1,21 @@
 # Social post drafts
 
-Post one of these on X, LinkedIn, Bluesky or Mastodon. Attach the video or a screenshot of the welcome screen. Keep the hashtag first.
+Copy one draft starting at the hashtag. Attach the Ledger screenshot or a short clip of the acknowledgement returning.
 
-**Short (X / Bluesky, under 280 characters):**
+## Short
 
-> #KiroweenHackathon26 I resurrected FidoNet-style store-and-forward for phones: CARRY passes private, signed messages hand to hand as QR codes, with no server. A @kirodotdev hook runs all 106 unit tests every time I save a protocol file. https://carry-beu.pages.dev
+```text
+#KiroweenHackathon26 My favorite Kiro feature was steering. I put CARRY’s scan rules in one file, then used a save hook to check them against signed packet tests. CARRY carries campus updates by QR and brings the acknowledgement back. https://carry-beu.pages.dev
+```
 
-**Longer (LinkedIn / Mastodon):**
+## Long
 
-> #KiroweenHackathon26 My Kiroween entry, in the Resurrection category: CARRY.
->
-> In the 1980s, FidoNet passed messages from computer to computer, store and forward. CARRY brings that back for phones. A message is encrypted and signed, shown as QR frames, and carried hand to hand. An acknowledgement comes back the same way. There is no server and no internet.
->
-> One thing I liked about building it with Kiro: the protocol rules live in a steering file, so every agent that worked on the code followed the same verification order. On top of that, a hook runs the whole unit suite whenever a protocol file is saved.
->
-> Live: https://carry-beu.pages.dev
-> Code (MIT): https://github.com/FlamionZ/Carry
+```text
+#KiroweenHackathon26 The meeting point has moved. The group chat is stuck loading. One volunteer knows the new location and is already walking that way.
 
-Check that Kiro's handle (`@kirodotdev` above) is right on the network you use before posting.
+For Resurrection, I built CARRY around that volunteer. It brings dial-up FidoNet’s store-and-forward idea to phones. An update travels as encrypted QR frames, and a signed acknowledgement comes back through the same people.
+
+My favorite part of Kiro was putting the protocol rules into steering. I turned the scan rules into checks that could run on every save. A property test found malformed packet data that gave the person scanning a generic error. That case is now a regression test.
+
+Try CARRY after the app says Offline-ready. https://carry-beu.pages.dev
+```

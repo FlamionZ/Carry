@@ -1,53 +1,25 @@
-# Blog post draft
+# The protocol test that caught a broken QR rejection
 
-Suggested venues: dev.to, Medium, Hashnode or a personal blog. Keep the first line: the Kiroween blog prize asks for posts made for the hackathon. Add the video link and two or three screenshots before publishing.
+*I'm writing this as part of the Kiroween 2026 hackathon, where I'm entering CARRY in the Resurrection category.*
 
----
+Imagine the meeting point moving halfway through a crowded campus event. The group chat is stuck loading, but a volunteer who knows about the change is already walking toward the new spot.
 
-# Resurrecting FidoNet with QR codes: building CARRY with Kiro
+That is how a message moves in CARRY. A phone encrypts and signs the update, then shows it as QR frames. Another phone scans it and can relay the encrypted packet to a third. When the recipient sends an acknowledgement, a volunteer carries it back the same way. I borrowed the store-and-forward pattern from dial-up FidoNet and used people to make the handoffs.
 
-*I wrote this post as part of the Kiroween 2026 hackathon, where I entered CARRY in the Resurrection category.*
+## What the first build left open
 
-At a crowded campus event, the network fails first. Thousands of phones fight over the same cell, and the group chat stops loading just when an organizer needs to say "the meeting point moved to the north gate".
+I built the first version in Kiro IDE from the architecture, security and protocol documents. Once the app could move a packet, I needed a repeatable way to protect that behavior across sessions. A malformed frame should be rejected before it can display a message. A relay must preserve the author's ciphertext and signature. The author should see **Acknowledged** only after scanning the reply.
 
-Computers had this problem in the 1980s. FidoNet and UUCP moved mail between machines that were rarely online. Each machine stored messages and passed them to the next one, often overnight. That idea, store and forward, has almost disappeared from phones, because we assume they are always online. For Kiroween I tried to bring it back.
+I wrote those rules into Kiro steering and used a spec to turn the relay and acknowledgement flows into tickets. The custom Protocol Engineer and Security Reviewer agents loaded the same steering files. That gave each new session a concrete verification order and the product's exact status vocabulary. [Protocol steering and Kiro workflow](https://github.com/FlamionZ/Carry/blob/main/KIRO.md)
 
-## What CARRY does
+## A property found the case I missed
 
-[CARRY](https://carry-beu.pages.dev) is a web app for private community messages that people carry between phones as QR codes. There is no server and no account, and the app makes no network request at runtime.
+One fast-check property changed one character at a time in signed packet data and asked for a clean rejection. It found malformed Base64URL that reached the decoder and produced a generic exception. The UI should have received a CARRY protocol error with a reason the person scanning could understand.
 
-1. An organizer creates a community. Members join through an invitation QR, a join request QR and an encrypted approval, after the organizer compares key fingerprints.
-2. A member writes a short message, up to 280 characters. CARRY encrypts it with AES-256-GCM, signs it with ECDSA P-256 and shows it as a cycle of QR frames.
-3. The next person scans the frames and can relay them. A relay never decrypts the packet. It adds a signed, hash-chained entry that records who carried the packet.
-4. The reader acknowledges, and the acknowledgement travels back the same way. The message reads **Acknowledged** only once that acknowledgement is scanned on the author's phone.
+Kiro helped turn the reduced case into a regression test. The fix sends decoding failures through the application's protocol error handling. The save hook now runs that test whenever protocol code changes, alongside two frozen sets of packet examples. The frozen examples check whether a change would break a phone running an older build. [Regression fix](https://github.com/FlamionZ/Carry/commit/c0ef346) · [Kiro save hook](https://github.com/FlamionZ/Carry/blob/main/.kiro/hooks/protocol-check-on-save.json)
 
-CARRY is honest about what it can't do. It is not an automatic mesh. Someone has to carry every packet, so delivery is never guaranteed, and the app never says "delivered".
+That changed how I work with an agent. I can hand off a change to the scanner or Ledger and still ask specific questions of the result. Can an older packet open? Does a damaged one get a clear rejection? Does an acknowledgement count only after it makes it home? Those checks live with the code, where the next session can run them again.
 
-## How Kiro helped
+## Try the handoff
 
-I started with a set of design documents: architecture, packet protocol, database schema, security model and brand. The first version came from vibe sessions with Kiro working from those documents. The more interesting part came after.
-
-**Steering files as the project's memory.** `.kiro/steering/protocol.md` holds rules such as "scanned data is untrusted, verify in this order" and "relays never decrypt or re-encrypt". Every session and every delegated agent got those rules in its context. I didn't have to repeat them in each prompt.
-
-**Specs and tickets.** The second phase began with a grilling interview, using Matt Pocock's skills inside Kiro. It produced a glossary (for example, "relay journey", "unknown member", and "never say *delivered*") and an architecture decision record. Then came a spec with 45 user stories and 10 tickets, each with a "Blocked by" line.
-
-**Parallel agents.** Kiro ran the tickets in waves, with each implementer agent in its own git worktree. Afterwards, two review agents checked the result in parallel: one against the project's standards and one against the spec. They reported 22 findings, and all of them were fixed before deploying.
-
-**A hook as a guardrail.** Saving any file in `src/domain/` or `src/application/` runs the type check and all 106 unit tests. Two frozen "golden vector" files pin the wire format byte for byte. A change that would break phones running an older build fails as soon as the file is saved.
-
-**A power for documentation.** For the Kiroween night theme, I needed Tailwind colours that switch at runtime under a CSP that bans inline scripts and styles. The context7 power fetched the current Tailwind v3 documentation for CSS-variable colours, and the theme follows that pattern.
-
-## Bugs worth telling
-
-- **QR masks.** The bundled decoder failed to read about a quarter of perfectly sharp QR images, depending on the mask pattern. CARRY now decodes each frame while drawing it, and redraws it with another mask if that fails. In a test of 80 frames, read-back went from 56 to 80.
-- **A pause that skipped a frame forever.** After a successful read, the scanner paused 500 ms. That pause fell into step with the frame cycle, so the same frame was missed on every pass. A 150 ms pause fixed it.
-- **A property test found what I missed.** A fast-check property states that any single-character change to a signed packet is rejected. It found a change in Base64 padding bits that produced a generic error instead of a clean rejection. The shrunk counterexample is now a regression test.
-- **Agents can be wrong about their own work.** Twice, a subagent reported a commit hash that didn't exist, and its work was lost with the worktree. Now I check the hash before cleaning up.
-
-## Try it
-
-Open https://carry-beu.pages.dev on two or three phones while online, and wait for "Offline-ready". Then turn on Airplane Mode and pass a message around. If you only have a laptop, `TESTING.md` in the [repository](https://github.com/FlamionZ/Carry) walks through the whole flow with three browser profiles.
-
-The code is MIT-licensed. The protocol has not been independently audited, so please don't rely on CARRY as your only channel for anything life-critical.
-
-#KiroweenHackathon26 #Kiro
+Open CARRY on each phone while online first. After the app shows **Offline-ready**, turn off the connection and pass a Change to the next phone. Carry the acknowledgement back and open the Ledger on the author's phone. The same flow can be tested in browser profiles using the frame-text fallback. [Open CARRY](https://carry-beu.pages.dev) · [Judge testing guide](https://github.com/FlamionZ/Carry/blob/main/TESTING.md)

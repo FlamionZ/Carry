@@ -46,7 +46,7 @@ No router, internet access, backend, paid API, or QR scanner subscription is nee
 
 ### Scene 3 — Carry a message
 
-- A writes: “Meet at the north entrance. Bring the first-aid kit.”
+- A writes “Meet at the north gate at 4:15.”
 - A generates QR frames.
 - B scans all frames and sees the imported message.
 - B selects Relay and displays the packet frames.

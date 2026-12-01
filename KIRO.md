@@ -2,7 +2,7 @@
 
 This document describes what Kiro contributed to CARRY, which files show it, and where the process was not spec-driven. Every file and commit named here is in this repository; `git log --oneline` shows the full history.
 
-## Two phases
+## Build timeline
 
 **Before the spec (16–18 November 2026, not spec-driven).** The first version of CARRY and its production hardening were built in conversation with Kiro, working from the documents in `docs/` (architecture, packet protocol, database schema, security model, brand guidelines, demo plan). There was no Kiro spec, no ticket list and no hook. This phase produced three commits and a deploy setup:
 

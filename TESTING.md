@@ -1,8 +1,13 @@
 # Testing CARRY on one laptop
 
-These steps let you check CARRY's protocol with one laptop and the live site, **https://carry-beu.pages.dev**. They take about 20 minutes.
+Open the [live CARRY app](https://carry-beu.pages.dev) in a fresh browser profile. Each profile runs the same packet verification, encryption and storage code as a phone. The full walkthrough takes about 20 minutes and moves frames with the paste fallback or image upload.
 
-There is no simulation mode. Every step below goes through the same code a phone uses: packets are encrypted, signed, split into QR frames, and verified on the receiving side. The only difference is how frames move between "phones": you copy the frame text or upload a screenshot instead of pointing a camera. The camera path itself needs real phones (see the end of this document).
+## Quick offline check in one browser
+
+1. Open CARRY online in a normal browser profile, enter **Alex** as the display name and tap **Continue**. Wait for **Offline-ready** in the header.
+2. Open the browser's developer tools. Select **Offline** in the Network tab and reload while developer tools remain open. The app should reopen with **No connection** and **Offline-ready** in the header.
+3. Tap **New community**, enter **Campus Volunteers**, then tap **Create community**. Tap **Write**, choose **Change**, and enter **Meet at the north gate at 4:15.**
+4. Tap **Create packet**. CARRY shows cycling QR frames while offline. Continue with the three profiles below to see a relay reach a third device and an acknowledgement make it back.
 
 ## Set up three "phones"
 
@@ -22,6 +27,8 @@ Notes:
 On each phone, open https://carry-beu.pages.dev, type the display name, and tap **Continue**.
 
 **Expected:** the screen shows "Your communities" with **New community** and **Scan QR** buttons. The bottom bar has Home, Scan and Settings.
+
+To do the entire walkthrough offline, use three normal browser profiles that support service workers. Wait for **Offline-ready** in each one. Set each profile to **Offline** in developer tools and reload before creating the community. Keep the profiles offline through the returned acknowledgement.
 
 ## How to move a QR between phones
 
@@ -71,7 +78,7 @@ On A, open Campus Volunteers and tap **Write**.
 
 **Expected:** "Write a message", with three kinds: Announcement (selected), Change and Request.
 
-Tap **Change**, type "Meet at the north entrance. Bring the first-aid kit." and tap **Create packet**.
+Tap **Change**, type "Meet at the north gate at 4:15." and tap **Create packet**.
 
 **Expected:** the QR appears with "Ready to pass this message along." In A's Messages tab the message shows the label "Change" and the status "Shown".
 

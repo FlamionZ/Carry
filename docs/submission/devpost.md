@@ -1,77 +1,54 @@
-# Devpost text: CARRY
+# Devpost submission
 
-Copy each section into the matching Devpost field. Every number here comes from the repository; the source is noted where it is not obvious.
-
-**Category:** Resurrection
-
-**Tagline (short description):**
-The ghost of FidoNet, carried by hand: private community messages that travel phone to phone as QR codes, with no server and no internet.
-
-**Links:**
-- Live app: https://carry-beu.pages.dev
-- Code (MIT): https://github.com/FlamionZ/Carry
-- Video: <YouTube link>
-
----
+| Field | Value |
+|---|---|
+| Project name | CARRY |
+| Category | Resurrection |
+| Tagline | When campus Wi-Fi drops, carry a private update by QR and bring a signed acknowledgement back. |
+| Live app | https://carry-beu.pages.dev |
+| Public source | https://github.com/FlamionZ/Carry |
+| Demo video | Paste the public YouTube URL here after upload. |
 
 ## Inspiration
 
-At a crowded campus event, the mobile network is often the first thing to fail. Organizers still need to tell volunteers that the meeting point moved or that help is needed at the north gate.
+The meeting point at a crowded campus event moves to the north gate. The volunteer group chat is stuck loading. One person has the update and is already walking that way.
 
-Computers had this problem before. In the 1980s, FidoNet and UUCP moved mail between machines that were rarely online: each one stored messages and passed them on to the next, often overnight. People also carried data by hand on disks, which was called sneakernet. Store-and-forward is a dead technology on today's always-online phones. We wanted to bring it back, with a phone camera instead of a modem, and with modern encryption and signatures.
+Dial-up FidoNet let computers hold mail until they could pass it to the next machine. CARRY revives that practice for people carrying phones across a venue. A volunteer takes the update to the next phone. Another volunteer can carry it onward.
 
 ## What it does
 
-CARRY is an offline-first web app (PWA) for private community messages.
+Open CARRY once on each phone and wait for **Offline-ready**. An administrator can then create a private community offline. To join, a volunteer scans an invitation and shows a join request. The administrator compares fingerprints and returns an approval with a signed certificate and a community key encrypted for that device.
 
-- An organizer creates a **community** on their phone. Members join by scanning an **invitation** QR, showing a **join request** QR, and receiving an encrypted **approval** after the organizer compares key fingerprints.
-- A member writes a short message: an Announcement, a Change or a Request, up to 280 characters. CARRY encrypts and signs it and shows it as a cycle of QR frames.
-- The next person scans the frames. They can read it, then **relay** it: their phone shows the same encrypted packet to the next person and adds its own signed relay entry. Relays never decrypt or re-encrypt.
-- The reader taps **Acknowledge**, and the acknowledgement is carried back the same way. The author's message reads **Acknowledged** only after that acknowledgement is scanned on the author's own phone.
-- The author's **Ledger** shows each message's kind, status, how many members acknowledged it, and the verified journey out and back, for example "Alex → Sam → Chris" and back.
+Alex writes a **Change** asking volunteers to meet at the north gate at 4:15. CARRY signs and encrypts it and displays it as a sequence of QR frames. Sam scans the frames, reads the change and relays the same encrypted packet to Chris. Each recorded relay adds a signed entry. Chris's device labels a relay as unknown if it lacks the certificate needed to verify that hop.
 
-Status words describe only what this phone has seen. CARRY never says "delivered", because it cannot know. It is not an automatic mesh, it does not guarantee delivery, and it is not an emergency network. Someone has to carry every packet.
-
-The Kiroween edition opens in a dark "Kiroween night" theme with a small lantern motif, the light carried from hand to hand. Light is still a choice in Settings, and QR codes are always dark on white.
+Chris taps **Acknowledge** and carries the reply back through Sam. Alex's message switches to **Acknowledged** when Alex scans that reply. The **Ledger** shows who acknowledged and what Alex's phone can verify about the journeys there and back. Every handoff is made by a person.
 
 ## How we built it
 
-CARRY is React 18, TypeScript (strict), Vite 8 and Tailwind 3. Data lives in IndexedDB through Dexie. Cryptography is Web Crypto only: AES-256-GCM, ECDSA P-256 and ECDH P-256 with HKDF. QR codes are drawn with `qrcode` and read with ZXing. It is hosted as a static site on Cloudflare Pages. There is no backend, no account and no runtime network request. The browser tests fail on any request that leaves the app origin.
+CARRY is a React and TypeScript PWA. Dexie stores packets and keys in IndexedDB. Workbox caches the application on the first online visit. Web Crypto encrypts and signs the packets, and ZXing reads the QR frames. The exchanges use local storage and the camera.
 
-We built it with Kiro, in three phases (details in `KIRO.md`):
-
-1. **Vibe sessions** (16–18 November) built the first version and hardened it for production from the protocol, security and design documents in `docs/`.
-2. **The community coordination spec**: a grilling session produced a glossary and an ADR, then `requirements.md` (45 user stories), `design.md` and 10 tickets. Parallel subagents implemented the tickets in separate git worktrees, in waves set by each ticket's "Blocked by" line. A two-axis code review (standards and spec, in parallel subagents) reported 22 findings, which were fixed before deploying.
-3. **The Kiroween night spec**: an ADR, 10 user stories and 3 tickets for the theme, the welcome story and these texts. The context7 power supplied the Tailwind v3 documentation for runtime theming that works under a strict CSP.
-
-**Steering** files hold the product vocabulary and banned claims, the layer rules and the protocol rules: the scan verification order, what a relay may change, and what must never be stored. An **agent hook** runs the type check and all unit tests whenever a protocol file is saved. Two **custom agents**, a Protocol Engineer and a Security Reviewer, carry the protocol rules into delegated work. The planning used Matt Pocock's engineering **skills**.
+We built the initial app in Kiro IDE from the architecture and protocol documents. We then used two Kiro specs and 13 tickets to define community coordination and the Kiroween edition. The protocol steering file gives implementers a fixed verification order for scanned packets. The Protocol Engineer and Security Reviewer agents use the same rules. A save hook runs TypeScript and the test suite when protocol code changes. Two frozen sets of packet examples check that the wire format still works across app versions. The context7 power supplied the Tailwind documentation for the theme. [Kiro write-up and repository evidence](https://github.com/FlamionZ/Carry/blob/main/KIRO.md)
 
 ## Challenges we ran into
 
-- **QR decoding depends on the mask pattern.** ZXing failed to read about 25–30% of perfectly sharp QR images with the default mask. CARRY now decodes each frame while drawing it and redraws it with another mask if needed. In a test of 80 frames, read-back went from 56 to 80.
-- **A scanner pause skipped the same frame forever.** ZXing's default 500 ms pause after a read fell into step with the frame cycle, so one frame was missed on every pass. A 150 ms pause fixed it, and the fake-camera browser test passed 16 of 16 runs.
-- **Proving who carried a message without trusting the carriers.** Each relay signs a hash-chained entry, so the journey cannot be altered, reordered or have its middle removed without detection. A relay can still drop trailing entries; that residual risk is documented in the security model.
-- **A dark theme under a strict CSP.** No inline scripts or styles are allowed, so night is the stylesheet default and only a Light choice needs code. A computed contrast check found that white text on the first night danger colour failed WCAG AA, so we added an `on-danger` role.
+A property-based test found that a malformed packet encoding produced a generic exception. The app now rejects it with a protocol error, and the case became a regression test. QR reliability took a separate fix. Some frames rendered sharply but ZXing still could not read them, so CARRY tests a rendered frame and retries with a different QR mask when needed.
 
 ## Accomplishments that we're proud of
 
-- 106 unit and protocol tests, including 8 fast-check properties. Examples: any single-character change to a frame or signed packet is rejected without showing the text, and duplicate frames never change the result. One property found a real bug that hand-written tests had missed: Base64 padding bits.
-- Two frozen golden-vector files that pin the wire format byte for byte, so a future build cannot silently break phones running an older one.
-- 5 Playwright tests on Chromium, WebKit and Firefox. One runs the whole demo with three isolated "phones": join, relay A → B → C, acknowledgement back, integrity checks, and an offline reload. One sends QR frames through the real camera code path with a fake camera that tilts, blurs and drifts the image.
-- Honest status language. "Acknowledged" is the only teal status, and it is earned on the author's own device.
+The same Change can reach Chris after two handoffs, then Alex can see Chris's acknowledgement after two more. The night theme makes this easy to follow in a demo, with white QR surfaces in both themes and a text label alongside every status color.
 
 ## What we learned
 
-Writing the rules down first paid off. Once the scan verification order and the "relays never decrypt" rule were in steering, delegated agents followed them without being reminded. When the protocol changed, the protocol document changed first, then the vectors, then the code.
+A rule in a spec became more useful once a test could fail when we broke it. Using Kiro's steering, specs and hook together gave each protocol change a check we could repeat across sessions.
 
-We also learned to verify subagent work. Twice, a subagent reported a commit that did not exist. Now we check the hash before removing a worktree.
+## What's next
 
-## What's next for CARRY
+Run the same handoff with campus event volunteers and measure how long updates take to arrive and come back acknowledged. Use those observations to tune frame sizes and camera guidance.
 
-- Testing with real organizers at a real event, using the rehearsal measurements already built into Settings: frames per message, seconds per transfer and acknowledgements returned.
-- Key rotation and member removal. Until then, a new community is the workaround.
-- An independent review of the protocol, which has not been audited.
+## Testing instructions for judges
+
+Start with the one-browser check to see CARRY reopen and create a QR packet offline. The three-profile walkthrough takes one laptop through real membership approval, the outward relay and the return acknowledgement using the frame-text fallback. [Open the judge walkthrough](https://github.com/FlamionZ/Carry/blob/main/TESTING.md)
 
 ## Built with
 
-react, typescript, vite, tailwindcss, dexie, indexeddb, web-crypto, zod, zxing, qrcode, workbox, vite-plugin-pwa, vitest, fast-check, playwright, cloudflare-pages, kiro
+React, TypeScript, Vite, Tailwind CSS, Dexie, IndexedDB, Web Crypto, Zod, ZXing, qrcode, Workbox, Vitest, fast-check, Playwright, Cloudflare Pages, Kiro IDE

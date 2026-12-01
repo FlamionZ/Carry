@@ -1,0 +1,103 @@
+:root {
+  --canvas: #0a0f0e;
+  --surface: #18211e;
+  --line: #374a43;
+  --paper: #edebe3;
+  --muted: #a9b5af;
+  --mint: #8fd3c0;
+  --signal: #f1b45b;
+  --display: "Carry Display", Arial, sans-serif;
+  --body: "Carry Body", Arial, sans-serif;
+  --mono: "Carry Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+.composition, .shot { background: var(--canvas); color: var(--paper); font-family: var(--body); }
+.brand { position: absolute; top: 49px; left: 76px; right: 76px; display: flex; justify-content: space-between; align-items: center; }
+.wordmark { display: flex; align-items: center; gap: 15px; font: 700 27px var(--display); letter-spacing: .17em; }
+.mark { width: 49px; height: 49px; }
+.recording { color: var(--muted); font: 500 19px var(--mono); }
+
+.layout {
+  position: absolute;
+  inset: 127px 76px 123px;
+  display: grid;
+  grid-template-columns: 650px minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.layout[data-clips="3"] { grid-template-columns: 510px minmax(0, 1fr); gap: 58px; }
+.layout[data-clips="1"] { grid-template-columns: minmax(0, 1fr) 610px; padding-right: 96px; }
+.layout[data-scene="opening"] { grid-template-columns: minmax(0, 1fr) 515px; padding-right: 90px; }
+.layout[data-scene="kiro"] { grid-template-columns: 570px minmax(0, 1fr); }
+.copy { min-width: 0; }
+.kicker { color: var(--signal); font: 500 22px/1.25 var(--mono); letter-spacing: .025em; }
+h1 { margin: 25px 0 0; font: 700 88px/1.02 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+.copy p { max-width: 625px; margin: 28px 0 0; font: 400 32px/1.43 var(--body); color: var(--muted); }
+.layout[data-clips="3"] h1 { font-size: 74px; }
+.layout[data-scene="opening"] h1 { font-size: 109px; text-wrap: wrap; }
+.layout[data-scene="opening"] p { color: var(--mint); font-size: 38px; }
+.rate { margin-top: 44px; color: var(--muted); font: 500 18px var(--mono); }
+
+.clips { position: absolute; inset: 0; }
+.device { position: absolute; margin: 0; }
+.device figcaption {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 10px;
+  min-height: 33px;
+  color: var(--paper);
+  font: 700 22px var(--display);
+}
+.device figcaption span {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--mint);
+  font: 500 17px var(--mono);
+}
+.screen { aspect-ratio: 1 / 2; border: 1px solid var(--line); border-radius: 19px; overflow: hidden; background: var(--surface); }
+.video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.opening-proof { margin: 0; width: 480px; height: 722px; justify-self: end; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; }
+.opening-proof img { display: block; width: 100%; height: auto; }
+.routes { display: grid; gap: 16px; margin-top: 43px; padding-top: 26px; border-top: 1px solid var(--line); color: var(--mint); font: 700 31px var(--display); }
+.routes div { display: grid; grid-template-columns: 95px 1fr; align-items: center; }
+.routes span { color: var(--muted); font: 500 17px var(--mono); }
+
+.evidence { display: grid; gap: 19px; }
+.evidence article { padding: 25px 31px; border-left: 2px solid var(--line); background: var(--surface); }
+.evidence .kicker { font-size: 18px; text-transform: uppercase; }
+.evidence p { margin: 12px 0; color: var(--paper); font: 400 27px/1.35 var(--body); }
+.evidence code { color: var(--mint); font: 500 20px/1.35 var(--mono); }
+.evidence p code { font-size: inherit; }
+
+.closing { display: grid; justify-items: center; align-content: center; position: absolute; inset: 0 0 110px; }
+.closing img { width: 104px; height: 104px; margin-bottom: 34px; }
+.closing h1 { font-size: 128px; margin-top: 21px; letter-spacing: .11em; text-indent: .11em; }
+.closing p { margin: 22px 0 0; color: var(--mint); font: 500 36px var(--mono); }
+
+.caption {
+  position: absolute;
+  left: 115px;
+  right: 115px;
+  bottom: 33px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+.caption span {
+  display: inline-block;
+  max-width: 1490px;
+  padding: 12px 26px 13px;
+  color: var(--paper);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: 400 32px/1.27 var(--body);
+  text-wrap: balance;
+}

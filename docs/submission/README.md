@@ -1,30 +1,53 @@
 # Kiroween 2026 submission kit
 
-Deadline: **4 December 2026, 2:00 PM Pacific Time** (5 December, 05:00 WIB). Category: **Resurrection**. Check the rules page on https://kiroween.devpost.com before submitting, because only the official rules count.
+Submit CARRY in **Resurrection** by **5 December 2026 at 05:00 WIB** (4 December at 2:00 p.m. PST). The five judging criteria carry equal weight. [Official rules and judging criteria](https://kiroween.devpost.com/rules)
+
+## Submission materials
 
 | File | Use |
 |---|---|
-| [`devpost.md`](devpost.md) | Text for each Devpost field: tagline, inspiration, what it does, how it was built, challenges, accomplishments, lessons, next steps, built with |
-| [`video-script.md`](video-script.md) | Shot list and voice-over for a video of about 2:45 (limit 3:00) |
-| [`blog-post.md`](blog-post.md) | Blog draft for the blog bonus prize |
-| [`social-post.md`](social-post.md) | Social post drafts starting with #KiroweenHackathon26 |
+| [Devpost text](devpost.md) | Project fields, judging instructions, and the Kiro write-up link. Add the public YouTube URL. |
+| [Demo video (MP4)](demo/carry-kiroween-demo-google-tts.mp4) | 2:19 browser recording with Google narration, a virtual camera, and [English subtitles](demo/carry-kiroween-demo-google-tts.en.srt). |
+| [Demo video script](video-script.md) | Shot list and English narration for a three-phone demo at about 2:50. |
+| [Devpost thumbnail](gallery/00-devpost-thumbnail.png) | 1200 × 800 PNG for the Project Overview. |
+| [Gallery](gallery/) | Five screenshots from the real PWA running in isolated browser profiles. |
+| [Judge testing guide](../../TESTING.md) | One-browser offline check and the full round trip on one laptop. |
+| [Kiro write-up](../../KIRO.md) | The specs, steering, hook, agents, and the protocol bug caught by property-based testing. |
+| [Blog draft](blog-post.md) | A practical account of a bug found while building with Kiro. |
+| [Social drafts](social-post.md) | Two posts with the required hashtag at the start. |
 
-## Already done in the repository
+## What to show the judges
 
-- [x] Public-ready code under the MIT licence (`LICENSE`), with the `.kiro/` folder committed (specs, steering, hook, agents). It is not in `.gitignore`.
-- [x] Live app: https://carry-beu.pages.dev
-- [x] `KIRO.md`: how Kiro was used, what was not used, and why
-- [x] `TESTING.md`: how a judge can test CARRY on one laptop in about 20 minutes
-- [x] README section "Kiroween 2026: Resurrection"
-- [x] The project was started in the submission period: the first commit is dated 16 November 2026, and the period began on 30 October.
+| Criterion | Evidence to put on screen |
+|---|---|
+| Potential Impact | The changed meeting point and the volunteer on the other side of a crowded campus venue. |
+| Technological Implementation | One protocol rule from the Kiro spec, the regression test for the encoding bug, and the hook that runs it on saves. |
+| Design | Readable QR frames, the **Acknowledged** label, and both directions in the Ledger. |
+| Innovation / Idea | The update travels through an intermediate device. A signed acknowledgement comes back, reviving FidoNet-style store-and-forward by hand. |
+| Presentation | Show the offline controls, the same Change reaching a third phone, and the author receiving the acknowledgement in under three minutes. |
 
-## Only the owner can do these
+## Gallery order
 
-1. **Rehearse on three real phones.** Do DEMO_PLAN.md five times, in Airplane Mode, A → B → C and back. Write down the numbers from Settings → Rehearsal measurements. If scans are slow, lower Settings → QR frame size.
-2. **Record the video** using `video-script.md`. Keep it under 3:00, upload it publicly to YouTube, and check that it plays in a private window.
-3. **Make the GitHub repository public** (https://github.com/FlamionZ/Carry). Check that the About panel shows the MIT licence, and add the live URL as the website.
-4. **Fill in the Devpost form** from `devpost.md`: category Resurrection, repository URL, live URL and video URL. Add 3–5 screenshots: the welcome screen, the QR frames, the relay journey, Acknowledged, and the Ledger.
-5. **Publish the blog post** from `blog-post.md`, then add its link where Devpost asks for it.
-6. **Publish the social post** from `social-post.md`, then add its link where Devpost asks for it.
-7. **Answer the eligibility questions honestly.** Student status decides whether "Best Student Project" applies. Any entry in Kiroween 2025 does not matter for this project, but answer what the form asks.
-8. Optional: install Kiro CLI. If you use it before the deadline, add what you did to `KIRO.md`. If not, `KIRO.md` already says it was not used.
+Use the [3:2 thumbnail](gallery/00-devpost-thumbnail.png) for the Project Overview. Add the five app captures to the Image Gallery. [Devpost image guidance](https://help.devpost.com/article/126-know-your-submission-steps)
+
+1. [Ledger](gallery/05-ledger.png) — Alex sees Chris's acknowledgement and the two directions of travel.
+2. [QR frames](gallery/02-qr-frames.png) — a signed, encrypted Change ready for the next phone.
+3. [Relay journey](gallery/03-received.png) — Chris sees the same Change after Sam carries it onward.
+4. [Acknowledged](gallery/04-acknowledged.png) — the state on Alex's phone after scanning the return packet.
+5. [Welcome](gallery/01-welcome.png) — the Kiroween night theme and offline readiness.
+
+The screenshots use demo data and the frame-text fallback. Use the phone cameras in the public demonstration video.
+
+## Before submitting
+
+- [ ] Open the [live app](https://carry-beu.pages.dev/settings) and verify its build in Settings. Use that same version for the video.
+- [ ] Open the [GitHub repository](https://github.com/FlamionZ/Carry) while signed out. Check that the MIT licence and the `.kiro` directory are visible.
+- [ ] Rehearse the outward relay and return acknowledgement on three phones with Airplane Mode on and Wi-Fi off. Record the device models, build, frame sizes and results in your rehearsal notes. [Demo plan](../DEMO_PLAN.md)
+- [ ] Upload the video as **Public** on YouTube. Play the link in a signed-out window. Add it, the live app, the public repository and the project information to the Devpost submission.
+- [ ] Complete the eligibility fields with your actual details. Keep the app and repository accessible during judging. Submit the entry from your Devpost account. [Kiroween submission](https://kiroween.devpost.com/)
+
+## Bonus entries
+
+- **Best Demo** considers eligible submissions automatically. Show the full physical handoff and returned acknowledgement in the video.
+- **Bonus Blog** requires a public post on a third-party blog platform during the submission period. Keep the Kiroween 2026 statement and add the published URL to Devpost. [Blog draft](blog-post.md)
+- **Social Blitz** requires a public post during the submission period that starts with **#KiroweenHackathon26**. Share what Kiro changed in your workflow and add the public URL to Devpost. [Social drafts](social-post.md)

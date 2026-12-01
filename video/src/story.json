@@ -1,0 +1,137 @@
+[
+  {
+    "id": "opening",
+    "seconds": 8,
+    "kicker": "KIROWEEN 2026  /  RESURRECTION",
+    "title": "The meeting point changed.",
+    "detail": "North gate. 4:15.",
+    "voices": [
+      "The meeting point moved to the north gate. The campus group chat is stuck loading."
+    ]
+  },
+  {
+    "id": "offline",
+    "seconds": 13,
+    "kicker": "CACHED ON EACH DEVICE",
+    "title": "The handoff works offline.",
+    "detail": "Three separate profiles, each with its own keys and local storage.",
+    "actors": [
+      "A",
+      "B",
+      "C"
+    ],
+    "voices": [
+      "Carry brings back FidoNet's store-and-forward idea, by hand.",
+      "All three copies of the app are cached. Each browser is now offline."
+    ]
+  },
+  {
+    "id": "enroll",
+    "seconds": 20,
+    "kicker": "INVITATION  /  JOIN REQUEST  /  APPROVAL",
+    "title": "Make a private community.",
+    "detail": "The approval carries a signed certificate and a key encrypted for Sam.",
+    "actors": [
+      "A",
+      "B"
+    ],
+    "voices": [
+      "Alex creates a private community. Sam scans an invitation and returns a join request.",
+      "The review screen shows a fingerprint. The approval wraps the community key for Sam's device. Chris joins through the same flow."
+    ]
+  },
+  {
+    "id": "send",
+    "seconds": 17,
+    "kicker": "ALEX  →  SAM",
+    "title": "Carry a change by QR.",
+    "detail": "Meet at the north gate at 4:15.",
+    "actors": [
+      "A",
+      "B"
+    ],
+    "voices": [
+      "Alex writes a change. Carry signs and encrypts it, then displays the packet as QR frames.",
+      "Sam scans until the message can be verified and opened."
+    ]
+  },
+  {
+    "id": "relay",
+    "seconds": 15,
+    "kicker": "SAM  →  CHRIS",
+    "title": "Pass the same packet on.",
+    "detail": "Chris sees an unknown relay until his device has Sam's certificate.",
+    "actors": [
+      "B",
+      "C"
+    ],
+    "voices": [
+      "Sam adds a signed relay entry and carries the same encrypted packet to Chris.",
+      "Chris sees the exact change on a third device."
+    ]
+  },
+  {
+    "id": "return",
+    "seconds": 13,
+    "kicker": "CHRIS  →  SAM",
+    "title": "Carry the reply back.",
+    "detail": "Chris's acknowledgement travels as its own signed packet.",
+    "actors": [
+      "C",
+      "B"
+    ],
+    "voices": [
+      "Chris taps Acknowledge. The confirmation is signed, encrypted, and carried back by QR. Sam scans it for the return trip."
+    ]
+  },
+  {
+    "id": "confirm",
+    "seconds": 15,
+    "kicker": "SAM  →  ALEX",
+    "title": "Now it's acknowledged.",
+    "detail": "Alex's status changes when the reply is scanned on his device.",
+    "actors": [
+      "B",
+      "A"
+    ],
+    "voices": [
+      "Alex's copy still says Shown. Sam relays Chris's reply.",
+      "Alex scans it, and the original message changes to Acknowledged."
+    ]
+  },
+  {
+    "id": "ledger",
+    "seconds": 12,
+    "kicker": "ALEX'S LEDGER",
+    "title": "See both directions.",
+    "detail": "One member acknowledged.",
+    "actors": [
+      "A"
+    ],
+    "voices": [
+      "The Ledger shows who carried the message out and who carried the acknowledgement back.",
+      "It records one member acknowledging this change."
+    ]
+  },
+  {
+    "id": "kiro",
+    "seconds": 19,
+    "kicker": "BUILT WITH KIRO",
+    "title": "A rule became a test.",
+    "detail": "Malformed encodings return a clear protocol rejection.",
+    "voices": [
+      "A Kiro spec defined how scanned packets should be checked. A property test found an encoding that produced the wrong error.",
+      "We kept that case as a regression test. The Kiro save hook runs it with the frozen packet examples."
+    ]
+  },
+  {
+    "id": "close",
+    "seconds": 7,
+    "kicker": "KIROWEEN 2026  /  RESURRECTION",
+    "title": "CARRY",
+    "detail": "carry-beu.pages.dev",
+    "voices": [
+      "Carry the update. Bring back the acknowledgement."
+    ]
+  }
+]

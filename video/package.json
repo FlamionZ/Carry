@@ -1,0 +1,17 @@
+{
+  "name": "carry-kiroween-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "playwright test --config capture/playwright.config.ts",
+    "assets": "node prepare.mjs",
+    "typecheck": "tsc --noEmit",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  }
+}

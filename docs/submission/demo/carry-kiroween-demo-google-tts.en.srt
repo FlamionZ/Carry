@@ -1,0 +1,79 @@
+1
+00:00:00,967 --> 00:00:05,533
+The meeting point moved to the north gate. The campus group chat is stuck loading.
+
+2
+00:00:08,800 --> 00:00:12,767
+Carry brings back FidoNet's store-and-forward idea, by hand.
+
+3
+00:00:14,300 --> 00:00:18,667
+All three copies of the app are cached. Each browser is now offline.
+
+4
+00:00:21,800 --> 00:00:27,233
+Alex creates a private community. Sam scans an invitation and returns a join request.
+
+5
+00:00:28,867 --> 00:00:33,967
+The review screen shows a fingerprint. The approval wraps the community key for Sam's device.
+
+6
+00:00:34,500 --> 00:00:36,200
+Chris joins through the same flow.
+
+7
+00:00:41,800 --> 00:00:47,433
+Alex writes a change. Carry signs and encrypts it, then displays the packet as QR frames.
+
+8
+00:00:49,533 --> 00:00:52,800
+Sam scans until the message can be verified and opened.
+
+9
+00:00:58,800 --> 00:01:03,300
+Sam adds a signed relay entry and carries the same encrypted packet to Chris.
+
+10
+00:01:04,333 --> 00:01:07,067
+Chris sees the exact change on a third device.
+
+11
+00:01:13,800 --> 00:01:19,500
+Chris taps Acknowledge. The confirmation is signed, encrypted, and carried back by QR.
+
+12
+00:01:20,033 --> 00:01:21,933
+Sam scans it for the return trip.
+
+13
+00:01:26,800 --> 00:01:31,233
+Alex's copy still says Shown. Sam relays Chris's reply.
+
+14
+00:01:32,500 --> 00:01:36,333
+Alex scans it, and the original message changes to Acknowledged.
+
+15
+00:01:41,800 --> 00:01:46,133
+The Ledger shows who carried the message out and who carried the acknowledgement back.
+
+16
+00:01:46,933 --> 00:01:49,733
+It records one member acknowledging this change.
+
+17
+00:01:53,800 --> 00:01:57,000
+A Kiro spec defined how scanned packets should be checked.
+
+18
+00:01:57,300 --> 00:02:00,533
+A property test found an encoding that produced the wrong error.
+
+19
+00:02:02,333 --> 00:02:07,833
+We kept that case as a regression test. The Kiro save hook runs it with the frozen packet examples.
+
+20
+00:02:12,800 --> 00:02:15,700
+Carry the update. Bring back the acknowledgement.
